@@ -24,9 +24,18 @@ then
   SCALA_KERNEL_VERSION="0.6.0"
 elif [[ "${SPARK_VERSION_MAJOR}"  == "3" ]]
 then
-  HADOOP_VERSION="3.2"
-  SCALA_VERSION="2.12.10"
-  SCALA_KERNEL_VERSION="0.10.9"
+  # For Spark 3.4+ use Hadoop 3 (generic) and updated Scala
+  # Note: Spark 3.4+ uses "hadoop3" instead of "hadoop3.x" in archive names
+  if [[ "${SPARK_VERSION}" > "3.3" ]] || [[ "${SPARK_VERSION}" == "3.4"* ]] || [[ "${SPARK_VERSION}" == "3.5"* ]]
+  then
+    HADOOP_VERSION="3"
+    SCALA_VERSION="2.12.20"
+    SCALA_KERNEL_VERSION="0.14.1"
+  else
+    HADOOP_VERSION="3.2"
+    SCALA_VERSION="2.12.10"
+    SCALA_KERNEL_VERSION="0.10.9"
+  fi
 else
   exit 1
 fi

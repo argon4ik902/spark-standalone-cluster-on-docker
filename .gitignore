@@ -319,3 +319,24 @@ spark-warehouse/
 
 
 # End of https://www.toptal.com/developers/gitignore/api/spark,jupyternotebooks,pycharm,pycharm+iml,pycharm+all
+# Python virtual environment
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+notebooks/.ipynb_checkpoints/
+
+# uv
+uv.lock
+
+# IDE
+.vscode/
+.idea/
+
+# Spark temporary files
+derby.log
+metastore_db/
+spark-warehouse/

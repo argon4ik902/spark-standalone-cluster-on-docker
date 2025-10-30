@@ -1,0 +1,14 @@
+[project]
+name = "spark-client"
+version = "0.1.0"
+description = "Python client for connecting to Spark Jupyter cluster"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pyspark==3.4.4",
+    "jupyter>=1.0.0",
+    "jupyterlab>=4.4.0",
+    "ipykernel>=6.29.0",
+    "pandas>=2.0.0",
+    "notebook>=7.0.0",
+]
